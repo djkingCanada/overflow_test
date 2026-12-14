@@ -1,0 +1,25 @@
+name: overflow_test
+description: >-
+  Headless multi-viewport and text-scale layout verification for Flutter widget
+  tests with fail-fast RenderFlex culprit diagnostics for AI dev loops.
+version: 0.1.0
+repository: https://github.com/djkingCanada/overflow_test
+topics:
+  - testing
+  - widget-testing
+  - layout
+  - responsive
+  - accessibility
+
+environment:
+  sdk: ^3.6.0
+  flutter: ">=3.24.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_test:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
