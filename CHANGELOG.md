@@ -1,3 +1,7 @@
+## 0.1.1
+
+- Improved `README.md` structure, scannability, and examples for `pub.dev`.
+
 ## 0.1.0
 
 - Initial release of `overflow_test`:
