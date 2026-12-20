@@ -1,3 +1,8 @@
+## 0.1.2
+
+- Silenced Flutter 3.47+ `deprecated_member_use` analyzer info on `package:flutter/material.dart` while keeping zero-dependency compatibility with Flutter `>=3.24.0`.
+- Matched `ExpansionTile`, `ListTile`, `MaterialApp`, and `Scaffold` by runtime type name as well so apps migrated to `package:material_ui` work seamlessly.
+
 ## 0.1.1
 
 - Improved `README.md` structure, scannability, and examples for `pub.dev`.

@@ -1,4 +1,7 @@
 import 'package:flutter/foundation.dart';
+// Retain package:flutter/material.dart for Flutter >=3.24.0 compatibility without
+// forcing a standalone material_ui dependency on apps not yet migrated to 3.50+.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -127,10 +130,10 @@ extension OverflowTesterExtension on WidgetTester {
           }
 
           if (effective.autoToggleExpandables) {
-            final Finder tileFinder = find.byType(ExpansionTile);
+            final Finder tileFinder = _findExpansionTiles();
             final int tileCount = tileFinder.evaluate().length;
             for (int i = 0; i < tileCount; i++) {
-              final Finder currentTiles = find.byType(ExpansionTile);
+              final Finder currentTiles = _findExpansionTiles();
               if (i >= currentTiles.evaluate().length) {
                 break;
               }
@@ -227,7 +230,7 @@ Widget _wrapWidgetUnderTest(Widget child, OverflowTestConfig config) {
   if (!config.wrapWithMaterialApp || _isAppRoot(wrapped)) {
     return wrapped;
   }
-  if (wrapped is Scaffold) {
+  if (wrapped is Scaffold || _hasWidgetTypeName(wrapped, 'Scaffold')) {
     return MaterialApp(debugShowCheckedModeBanner: false, home: wrapped);
   }
   return MaterialApp(
@@ -239,7 +242,21 @@ Widget _wrapWidgetUnderTest(Widget child, OverflowTestConfig config) {
 bool _isAppRoot(Widget widget) {
   return widget is WidgetsApp ||
       widget is MaterialApp ||
-      widget is Directionality;
+      widget is Directionality ||
+      _hasWidgetTypeName(widget, 'MaterialApp');
+}
+
+bool _hasWidgetTypeName(Widget widget, String typeName) {
+  final String raw = widget.runtimeType.toString();
+  return raw == typeName || raw.startsWith('$typeName<');
+}
+
+Finder _findExpansionTiles() {
+  return find.byWidgetPredicate(
+    (Widget widget) =>
+        widget is ExpansionTile || _hasWidgetTypeName(widget, 'ExpansionTile'),
+    description: 'ExpansionTile',
+  );
 }
 
 String _extractExpansionTileLabel(Finder tileFinder, int index) {
@@ -263,7 +280,11 @@ Future<void> _tapExpansionTileHeader(
 ) async {
   final Finder headerFinder = find.descendant(
     of: tileFinder,
-    matching: find.byType(ListTile),
+    matching: find.byWidgetPredicate(
+      (Widget widget) =>
+          widget is ListTile || _hasWidgetTypeName(widget, 'ListTile'),
+      description: 'ListTile',
+    ),
   );
   final Finder tapTarget =
       headerFinder.evaluate().isNotEmpty ? headerFinder.first : tileFinder;
